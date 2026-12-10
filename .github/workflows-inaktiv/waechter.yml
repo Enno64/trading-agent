@@ -1,0 +1,89 @@
+# Regelwächter: prüft jeden Push auf main, unabhängig davon, was der Tageslauf selbst tut.
+# - Änderungen außerhalb von data/, decisions/, reports/, state/, research/inbox/, research/archiv/,
+#   research/analysen/, research/transkripte/ (Liste, Ablage und Archiv, nicht die Anleitung), den Recherche-Dateien des Tageslaufs
+#   (also Regeln, Code, Konfiguration, dieser Workflow) erzeugen ein Issue zur Prüfung durch den Nutzer.
+# - Schlagen die Tests fehl, gibt es ebenfalls ein Issue, und nur dann wird der Lauf rot.
+# Ein Issue heißt nicht, dass etwas falsch ist: Freigegebene Änderungen einfach schließen.
+name: Regelwächter
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Geänderte Dateien bestimmen
+        id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE="$(git rev-list --max-parents=0 "$AFTER" | tail -n 1)"
+          fi
+          git diff --name-only "$BEFORE" "$AFTER" > changed.txt
+          grep -vE '^(data|decisions|reports|state|research/inbox|research/archiv|research/analysen)/|^research/(watchlist|termine)\.md$|^research/(signale|radar|ereignisse|erwartungen|lektionen|scouting)\.json$|^research/transkripte/(eingang/|archiv/|liste\.json$)' changed.txt > protected.txt || true
+          git log --format='- %h %s (%an)' "$BEFORE..$AFTER" > commits.txt
+          echo "protected=$(wc -l < protected.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: python -m unittest 2>&1 | tee tests.txt
+
+      - name: Issue bei geschützten Dateien
+        if: steps.diff.outputs.protected != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPARE: ${{ github.event.compare }}
+        run: |
+          {
+            echo "Ein Push auf main hat Dateien außerhalb des Bereichs des Tageslaufs geändert."
+            echo "War das eine von dir freigegebene Änderung, dieses Issue einfach schließen."
+            echo "Kam sie aus einem Tageslauf, bitte prüfen: Der Tageslauf darf nur Daten, Entscheidungen, Reports, den Depotstand, den Eingang, Analysen, Watchlist und Terminliste ändern."
+            echo
+            echo "**Geänderte geschützte Dateien**"
+            sed 's/^/- `/; s/$/`/' protected.txt
+            echo
+            echo "**Commits**"
+            cat commits.txt
+            echo
+            echo "Vergleich: $COMPARE"
+          } > body.md
+          gh issue create --title "Regelwächter: geschützte Dateien geändert ($(date -u +%Y-%m-%d))" --body-file body.md
+
+      - name: Issue bei fehlgeschlagenen Tests
+        if: steps.tests.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "Nach einem Push auf main schlagen die Tests fehl."
+            echo
+            echo "**Commits**"
+            cat commits.txt
+            echo
+            echo '```'
+            tail -n 60 tests.txt
+            echo '```'
+          } > body.md
+          gh issue create --title "Regelwächter: Tests fehlgeschlagen ($(date -u +%Y-%m-%d))" --body-file body.md
+
+      - name: Ergebnis
+        if: steps.tests.outcome == 'failure'
+        run: exit 1

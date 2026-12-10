@@ -1,0 +1,64 @@
+# Bericht per E-Mail: Sobald ein Tagesupdate oder zum Wochenabschluss der Mnemosyne-Rückblick als HTML auf main landet,
+# geht er an MAIL_TO.
+# Der Tageslauf selbst kann keine Mails senden; Empfänger und Zugangsdaten stehen nur in den Secrets.
+# Audio-Briefing: Ist die Variable TTS_PROVIDER gesetzt (google, azure oder elevenlabs), liest .github/scripts/tts.py
+# den Sprechtext reports/TAG-audio.txt vor und das MP3 hängt am Tagesupdate. Klappt das nicht, geht die Mail ohne.
+name: Bericht per E-Mail
+
+on:
+  push:
+    branches: [main]
+    paths: ["reports/*.html"]
+  workflow_dispatch:   # Testversand: schickt den neuesten Bericht
+
+permissions:
+  contents: read
+
+jobs:
+  senden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Neue Berichte bestimmen und senden
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          TTS_MODEL: ${{ vars.TTS_MODEL }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          senden() {   # $1 = reports/TAG.html; das Tagesupdate bekommt, wenn möglich, das Audio-Briefing als Anhang
+            text="${1%.html}-audio.txt"
+            mp3="$RUNNER_TEMP/$(basename "${1%.html}").mp3"
+            if [ -n "$TTS_PROVIDER" ] && [ -f "$text" ]; then
+              python .github/scripts/tts.py "$text" "$mp3" || echo "::warning::Audio-Briefing fehlgeschlagen, Mail geht ohne"
+            fi
+            python .github/scripts/send_report.py "$1" --audio "$mp3"
+          }
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            senden "$(ls reports/*.html | grep -v -- '-mnemosyne' | sort | tail -n 1)"
+            exit 0
+          fi
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE="$(git rev-list --max-parents=0 "$AFTER" | tail -n 1)"
+          fi
+          # Tagesupdate zuerst, zum Wochenabschluss danach der Wochenrückblick (reports/TAG-mnemosyne.html) als eigene Mail
+          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'reports/*.html' | sort > "$RUNNER_TEMP/neu.txt"
+          { grep -v -- '-mnemosyne\.html$' "$RUNNER_TEMP/neu.txt" || true
+            grep -- '-mnemosyne\.html$' "$RUNNER_TEMP/neu.txt" || true; } | while read -r f; do
+            senden "$f"
+          done

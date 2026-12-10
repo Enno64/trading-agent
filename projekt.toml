@@ -1,0 +1,6 @@
+# Links dieses Projekts. Der Code setzt sie in Tagesupdate, Wochenrückblick und Warn-Mail ein;
+# ein leerer Wert lässt den Link weg. Die Einrichtung (EINRICHTUNG.md) trägt sie ein.
+
+dashboard = ""
+manifest = ""
+repo = ""

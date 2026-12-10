@@ -1,0 +1,5 @@
+{
+ "_info": "Ereignis-Log des Trend-Scoutings (siehe CLAUDE.md). Je Ereignis id, date (Tag des Ereignisses), sector (energie, ki, cyber), title (höchstens 45 Zeichen), url (Quelle, https), note (ein Satz für Laien). Nur Belegtes; Kursreaktionen misst der Code. Einträge nie löschen. suggestions: Aktien außerhalb des Universums, die Hyperion je Bereich vorschlägt (nie gehandelt; aufnehmen kann nur der Nutzer).",
+ "events": [],
+ "suggestions": []
+}

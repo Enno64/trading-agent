@@ -1,0 +1,5 @@
+{
+ "_info": "Transkript-Liste für den Transkript-Agenten des Nutzers. Schreibt nur der Tageslauf (python -m depot medien). Gesucht sind Einträge mit status \"offen\", zu denen es in eingang/ noch keine Datei <id>.txt oder <id>.fehlt gibt. Ablauf und Regeln: research/transkripte/README.md.",
+ "updated": "",
+ "videos": []
+}

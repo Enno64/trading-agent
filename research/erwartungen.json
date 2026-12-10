@@ -1,0 +1,81 @@
+{
+ "_info": "Langfristige Renditeerwartungen großer Häuser, nur als Hintergrund für die Grundposition (nicht nachmessbar, nur beobachten). Pflegt Claude einmal im Jahr, sobald eine neue Ausgabe erscheint: Werte unverändert aus der Quelle, nominal in der angegebenen Währung, mit Ausgabe, Datum und Link. Spannen als low/high, nie selbst gemittelt. note sagt, wie die Werte geprüft wurden.",
+ "sources": [
+  {
+   "house": "J.P. Morgan Asset Management",
+   "edition": "2027 Long-Term Capital Market Assumptions",
+   "published": "2026-10-19",
+   "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/about-us/media/press-releases/jp-morgan-releases-2027-long-term-capital-market-assumptions/",
+   "horizon_years": "10–15",
+   "currency": "USD, nominal",
+   "note": "Aus Suchauszügen der Pressemitteilung und des Berichts auf am.jpmorgan.com übernommen; die Seiten selbst sind aus dieser Umgebung nicht abrufbar. Euro-Raum-Aktien fehlen, weil der Wert nicht eindeutig zu lesen war.",
+   "items": [
+    {
+     "asset": "Aktien weltweit (MSCI ACWI)",
+     "value": 7.5,
+     "previous": 7.0
+    },
+    {
+     "asset": "US-Aktien, große Werte",
+     "value": 7.5,
+     "previous": 6.7
+    },
+    {
+     "asset": "Schwellenländer-Aktien",
+     "value": 7.1
+    },
+    {
+     "asset": "US-Unternehmensanleihen (Investment Grade)",
+     "value": 6.1,
+     "previous": 5.2
+    },
+    {
+     "asset": "Anleihen weltweit (Global Aggregate)",
+     "value": 5.3
+    },
+    {
+     "asset": "Mischdepot 60 % Aktien, 40 % Anleihen (USD)",
+     "value": 7.0
+    }
+   ]
+  },
+  {
+   "house": "Vanguard",
+   "edition": "Vanguard Capital Markets Model, Stand September 2026",
+   "published": "2026-09",
+   "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html",
+   "horizon_years": "10",
+   "currency": "USD, nominal, vor Inflation, Steuern und Kosten",
+   "note": "Aus Suchauszügen der Vanguard-Seiten übernommen; die Seiten selbst sind aus dieser Umgebung nicht abrufbar. Im Ausblick 2027 nennt Vanguard für US-Aktien über drei bis fünf Jahre 5–8 % pro Jahr.",
+   "items": [
+    {
+     "asset": "US-Aktien",
+     "low": 4.8,
+     "high": 6.8
+    },
+    {
+     "asset": "Aktien Industrieländer ohne USA",
+     "low": 5.3,
+     "high": 7.3,
+     "previous_low": 4.5,
+     "previous_high": 6.5
+    },
+    {
+     "asset": "Schwellenländer-Aktien",
+     "low": 3.7,
+     "high": 5.7
+    },
+    {
+     "asset": "US-Anleihen (Aggregate)",
+     "low": 5.1,
+     "high": 6.1
+    },
+    {
+     "asset": "Anleihen ohne USA, in USD abgesichert",
+     "low": 5.2,
+     "high": 6.2
+    }
+   ]
+  }
+ ]
+}

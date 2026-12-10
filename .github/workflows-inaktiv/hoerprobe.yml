@@ -1,0 +1,58 @@
+# Hörprobe: liest den neuesten Sprechtext (reports/*-audio.txt) mit einer Stimme vor und schickt das MP3 als eigene Mail.
+# Zum Vergleichen der Anbieter vor der Wahl; startet nur von Hand (Actions → Hörprobe → Run workflow).
+# Schlüssel nur aus den Secrets GOOGLE_TTS_KEY, AZURE_SPEECH_KEY (dazu Variable AZURE_SPEECH_REGION) und ELEVENLABS_API_KEY.
+name: Hörprobe
+
+on:
+  workflow_dispatch:
+    inputs:
+      anbieter:
+        description: "Anbieter"
+        type: choice
+        options: [google, azure, elevenlabs]
+        required: true
+      stimme:
+        description: "Stimme (leer = Standard des Anbieters; bei ElevenLabs die Voice-ID)"
+        type: string
+        required: false
+      modell:
+        description: "Nur ElevenLabs: Modell (leer = eleven_multilingual_v2)"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Vorlesen und senden
+        env:
+          ANBIETER: ${{ inputs.anbieter }}
+          STIMME: ${{ inputs.stimme }}
+          TTS_MODEL: ${{ inputs.modell }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          text="$(ls reports/*-audio.txt | sort | tail -n 1)"
+          python .github/scripts/tts.py "$text" "$RUNNER_TEMP/hoerprobe.mp3" --provider "$ANBIETER" --voice "$STIMME"
+          python .github/scripts/send_report.py --probe "$RUNNER_TEMP/hoerprobe.mp3" --label "$ANBIETER · ${STIMME:-Standardstimme}"
+          cp "$RUNNER_TEMP/hoerprobe.mp3" hoerprobe.mp3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoerprobe-${{ inputs.anbieter }}
+          path: hoerprobe.mp3
+          retention-days: 7

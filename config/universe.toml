@@ -1,0 +1,286 @@
+# Erlaubte Werte: Nur diese ISINs darf der Agent handeln. Genau ein ETF ist der Benchmark.
+# Startvorschlag, bitte prüfen. Beim ersten Lauf gleicht Claude die Namen mit Scalable ab.
+# Einen Wert erst entfernen, wenn er nicht mehr im Depot liegt.
+
+# --- ETFs ---
+
+[[instrument]]
+isin = "IE00B4L5Y983"
+name = "iShares Core MSCI World UCITS ETF (Acc)"
+kind = "etf"
+benchmark = true
+
+[[instrument]]
+isin = "IE00B5BMR087"
+name = "iShares Core S&P 500 UCITS ETF (Acc)"
+kind = "etf"
+
+[[instrument]]
+isin = "DE0005933931"
+name = "iShares Core DAX UCITS ETF (DE)"
+kind = "etf"
+
+[[instrument]]
+isin = "DE0005933956"
+name = "iShares Core EURO STOXX 50 UCITS ETF (DE)"
+kind = "etf"
+
+[[instrument]]
+isin = "IE00BKM4GZ66"
+name = "iShares Core MSCI EM IMI UCITS ETF (Acc)"
+kind = "etf"
+
+# --- Themen-ETF (aufgenommen am 09.12.2026 auf Wunsch des Nutzers) ---
+
+[[instrument]]
+isin = "IE00BYPLS672"
+name = "L&G Cyber Security UCITS ETF (Acc)"
+kind = "etf"
+
+# --- Aktien aus DAX und Euro Stoxx 50 ---
+
+[[instrument]]
+isin = "DE0007164600"
+name = "SAP"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0007236101"
+name = "Siemens"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0008404005"
+name = "Allianz"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0005557508"
+name = "Deutsche Telekom"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0008430026"
+name = "Münchener Rück"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0005810055"
+name = "Deutsche Börse"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0006231004"
+name = "Infineon"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0007100000"
+name = "Mercedes-Benz Group"
+kind = "stock"
+
+[[instrument]]
+isin = "DE000BASF111"
+name = "BASF"
+kind = "stock"
+
+[[instrument]]
+isin = "NL0000235190"
+name = "Airbus"
+kind = "stock"
+
+[[instrument]]
+isin = "NL0010273215"
+name = "ASML"
+kind = "stock"
+
+[[instrument]]
+isin = "FR0000121014"
+name = "LVMH"
+kind = "stock"
+
+[[instrument]]
+isin = "FR0000120271"
+name = "TotalEnergies"
+kind = "stock"
+
+[[instrument]]
+isin = "FR0000121972"
+name = "Schneider Electric"
+kind = "stock"
+
+[[instrument]]
+isin = "FR0000120578"
+name = "Sanofi"
+kind = "stock"
+
+[[instrument]]
+isin = "ES0144580Y14"
+name = "Iberdrola"
+kind = "stock"
+
+# --- US-Aktien (Euro-Notierung) ---
+
+[[instrument]]
+isin = "US0378331005"
+name = "Apple"
+kind = "stock"
+
+[[instrument]]
+isin = "US5949181045"
+name = "Microsoft"
+kind = "stock"
+
+[[instrument]]
+isin = "US67066G1040"
+name = "NVIDIA"
+kind = "stock"
+
+[[instrument]]
+isin = "US0231351067"
+name = "Amazon"
+kind = "stock"
+
+[[instrument]]
+isin = "US02079K3059"
+name = "Alphabet A"
+kind = "stock"
+
+# --- Cybersecurity (Euro-Notierung; aufgenommen am 09.12.2026 auf Wunsch des Nutzers) ---
+
+[[instrument]]
+isin = "US22788C1053"
+name = "CrowdStrike"
+kind = "stock"
+
+[[instrument]]
+isin = "US6974351057"
+name = "Palo Alto Networks"
+kind = "stock"
+
+[[instrument]]
+isin = "US34959E1091"
+name = "Fortinet"
+kind = "stock"
+
+[[instrument]]
+isin = "US98980G1022"
+name = "Zscaler"
+kind = "stock"
+
+[[instrument]]
+isin = "US18915M1071"
+name = "Cloudflare"
+kind = "stock"
+
+[[instrument]]
+isin = "IL0010824113"
+name = "Check Point Software"
+kind = "stock"
+
+# --- Aus Hyperion (Trend-Scouting) aufgenommen am 09.12.2026 auf Wunsch des Nutzers; Euro-Notierung ---
+
+# Rüstung
+[[instrument]]
+isin = "DE0007030009"
+name = "Rheinmetall"
+kind = "stock"
+
+[[instrument]]
+isin = "DE000HAG0005"
+name = "Hensoldt"
+kind = "stock"
+
+[[instrument]]
+isin = "FR0000121329"
+name = "Thales"
+kind = "stock"
+
+[[instrument]]
+isin = "GB0002634946"
+name = "BAE Systems"
+kind = "stock"
+
+# KI und Halbleiter
+[[instrument]]
+isin = "US8740391003"
+name = "TSMC (ADR)"
+kind = "stock"
+
+[[instrument]]
+isin = "US11135F1012"
+name = "Broadcom"
+kind = "stock"
+
+# Biotech und Pharma
+[[instrument]]
+isin = "DK0062498333"
+name = "Novo Nordisk"
+kind = "stock"
+
+[[instrument]]
+isin = "US92532F1003"
+name = "Vertex Pharmaceuticals"
+kind = "stock"
+
+# Robotik und Automatisierung
+[[instrument]]
+isin = "CH0012221716"
+name = "ABB"
+kind = "stock"
+
+[[instrument]]
+isin = "JP3802400006"
+name = "Fanuc"
+kind = "stock"
+
+[[instrument]]
+isin = "US46120E6023"
+name = "Intuitive Surgical"
+kind = "stock"
+
+# Energie
+[[instrument]]
+isin = "DE0007037129"
+name = "RWE"
+kind = "stock"
+
+# --- Frühere Vorschläge der Watchlist, aufgenommen am 09.12.2026 auf Wunsch des Nutzers; Euro-Notierung ---
+
+# Versicherung
+[[instrument]]
+isin = "FR0000120628"
+name = "AXA"
+kind = "stock"
+
+[[instrument]]
+isin = "IT0000062072"
+name = "Generali"
+kind = "stock"
+
+[[instrument]]
+isin = "DE0008402215"
+name = "Hannover Rück"
+kind = "stock"
+
+[[instrument]]
+isin = "CH0126881561"
+name = "Swiss Re"
+kind = "stock"
+
+# Online-Werbung und KI
+[[instrument]]
+isin = "US30303M1027"
+name = "Meta Platforms"
+kind = "stock"
+
+# Versorger
+[[instrument]]
+isin = "IT0003128367"
+name = "Enel"
+kind = "stock"
+
+[[instrument]]
+isin = "DE000ENAG999"
+name = "E.ON"
+kind = "stock"

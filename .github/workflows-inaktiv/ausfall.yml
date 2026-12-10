@@ -1,0 +1,39 @@
+# Ausfall-Wächter: Prüft an Werktagen gegen 23:45 Uhr (Berlin), ob der Tageslauf des Tages auf main angekommen ist.
+# Fehlt an einem Handelstag (Kalender: depot/kalender.py) der Commit „Tageslauf TAG“, geht eine Warn-Mail an MAIL_TO.
+# GitHub rechnet in UTC ohne Sommerzeit: beide Zeitpläne feuern, nur der mit 23:45 Berliner Zeit prüft (depot/ausfall.py).
+name: Ausfall-Wächter
+
+on:
+  schedule:
+    - cron: "45 21 * * 1-5"   # 23:45 Berlin im Sommer
+    - cron: "45 22 * * 1-5"   # 23:45 Berlin im Winter
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag prüfen (YYYY-MM-DD); leer = zuletzt fälliger Tageslauf"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 400
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Tageslauf prüfen
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          TAG: ${{ github.event.inputs.tag }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python .github/scripts/ausfall.py

@@ -1,0 +1,32 @@
+{
+ "_info": "Große Ereignisse für die Ansicht „Ereignisse & Korridor“. Pflegt der Tageslauf nach CLAUDE.md: nur belegte Ereignisse mit Quelle; die Kursreaktionen rechnet der Code. recurring: Termine, für die der Code prüft, ob sie die Kurse stärker bewegen als normale Tage. scenarios: Radar-Ereignisse (slug aus research/radar.json) mit einem Vergleichsfall aus events, an dem der Code die mögliche Wucht misst; analog null heißt: kein Vergleichsfall. reports: Berichtstermine großer Indexwerte (past = frühere Berichtstage für die Vergleichsfälle, next = nächster Termin mit Status und Quelle). views: Einschätzung von Metis je Meilenstein (Schlüssel Datum|Kürzel): positiv, negativ oder neutral für den Index, mit Begründung; der Code misst danach, ob sie stimmte.",
+ "events": [],
+ "recurring": {
+  "Fed-Zinsentscheid": {
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "dates": [
+    "2024-11-07",
+    "2024-12-18",
+    "2025-01-29",
+    "2025-03-19",
+    "2025-05-07",
+    "2025-06-18",
+    "2025-07-30",
+    "2025-09-17",
+    "2025-10-29",
+    "2025-12-10",
+    "2026-01-28",
+    "2026-03-18",
+    "2026-04-29",
+    "2026-06-17",
+    "2026-07-29",
+    "2026-09-16",
+    "2026-10-28"
+   ],
+   "match": "FOMC"
+  }
+ },
+ "scenarios": [],
+ "reports": [],
+ "views": {}
+}

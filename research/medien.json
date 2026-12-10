@@ -1,0 +1,4 @@
+{
+ "_info": "Videos und Podcasts, die Metis mitliest (nur beobachten). Die Liste pflegt der Nutzer; der Tageslauf ändert sie nicht. Je Feed: id, name, kind (youtube oder podcast), url (offizieller RSS-Feed: bei YouTube https://www.youtube.com/feeds/videos.xml?channel_id=…, bei Podcasts der Feed aus der Apple-Suche), role (Asien, Council oder Stimmung) und note. `python -m depot medien TAG` liest nur Titel, Datum, Link und Beschreibung; ein Podcast-Transkript nur, wenn der Podcast es im Feed selbst anbietet (podcast:transcript). Neue YouTube-Videos kommen in research/transkripte/liste.json; die Transkripte legt der Transkript-Agent des Nutzers in research/transkripte/eingang/ ab (siehe README dort), Metis holt sie nie selbst.",
+ "feeds": []
+}

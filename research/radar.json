@@ -1,0 +1,4 @@
+{
+ "_info": "Einordnung der Polymarket-Ereignisse für das Radar. Schlüssel = slug aus der Polymarket-Adresse. Pflegt der Tageslauf nach CLAUDE.md; Texte sind eigene Worte, keine Links.",
+ "events": {}
+}

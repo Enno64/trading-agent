@@ -1,0 +1,29 @@
+# Harte Grenzen für den Agenten. Der Code in depot/ setzt sie durch, Claude kann sie nicht überstimmen.
+# Nur du änderst diese Datei. Anteile sind Brüche: 0.10 = 10 %.
+
+[kapital]
+start_capital_eur = 10000.0   # virtuelles Startkapital (wirkt nur, solange state/ noch leer ist)
+cash_buffer = 0.02            # bleibt immer in Cash, für Gebühren und Kursabweichungen
+
+[positionen]
+max_weight_stock = 0.10       # höchstens 10 % des Depots pro Einzelaktie
+max_weight_etf = 0.30         # höchstens 30 % pro ETF (der Benchmark-ETF ist ausgenommen)
+max_new_positions_per_day = 3
+max_daily_turnover = 0.20     # Verkäufe plus Käufe ohne Benchmark-ETF: höchstens 20 % des Depots am Tag
+max_orders_per_day = 10
+min_order_eur = 100.0         # kleinere Änderungen entfallen (ein Komplettverkauf ist immer erlaubt)
+
+[verlust]
+stop_loss = 0.08              # Einzelwert 8 % unter Einstand: kompletter Verkauf (nicht der Benchmark-ETF)
+reduce_only_drawdown = 0.10   # Depot 10 % unter Höchststand: nur noch Verkäufe
+halt_drawdown = 0.15          # Depot 15 % unter Höchststand: Handel gestoppt, nur du hebst das auf
+
+[orders]
+limit_buffer = 0.005          # Limit 0,5 % über (Kauf) oder unter (Verkauf) dem letzten Schlusskurs
+exit_limit_buffer = 0.03      # weiteres Limit für Stop-Loss-Verkäufe, damit sie sicher ausgeführt werden
+
+[kosten]
+# Annahmen für das virtuelle Depot. Bitte an deinen Scalable-Tarif anpassen.
+fee_per_order_eur = 1.0
+spread_bps = 10               # Geld-Brief-Spanne in Basispunkten (10 = 0,10 %)
+slippage_bps = 5              # zusätzliche Abweichung bei der Ausführung
